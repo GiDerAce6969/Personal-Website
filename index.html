@@ -7,51 +7,39 @@
 <meta name="description" content="Lim Sean Shen: data scientist, IEEE author, writing about data, analytics and AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@400;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#bfe0f7;--ink:#14181f;--mute:#2b3846;--panel:#c6c6c6;--pt:#222;--pa:#1f5410;--acc:#4f8f3a;--hf:"Press Start 2P",monospace;--bf:VT323,monospace;--bs:1.35rem;--lh:1.4;--hw:400;--h1:clamp(1.3rem,3.8vw,2.3rem);--h2:clamp(1rem,2.6vw,1.5rem);--h3:.78rem;--mcs:.6rem;--bev:#fff #373737 #373737 #fff;--ol:0 0 0 3px #000;--rad:0;--bw:3px;--ts:3px 3px 0 rgba(0,0,0,.22)}
 [data-theme=dark]{--bg:#2a1e15;--ink:#f2f2f2;--mute:#d3c8b6}
-[data-skin=genshin]{--bg:#ece5d8;--ink:#3b4255;--mute:#5f6578;--panel:#f6f0e1;--pt:#3b4255;--pa:#7a5c20;--acc:#d3bc8e;--hf:Cinzel,serif;--bf:Lora,Georgia,serif;--bs:1.05rem;--lh:1.75;--hw:700;--h1:clamp(2.4rem,6vw,4rem);--h2:clamp(1.8rem,4vw,2.5rem);--h3:1.2rem;--mcs:.85rem;--bev:var(--acc);--ol:0 0 0 3px var(--panel),0 0 0 4px var(--acc);--rad:10px;--bw:1px;--ts:none}
-[data-skin=genshin][data-theme=dark]{--bg:#262b3a;--ink:#ece5d8;--mute:#aab0c2;--panel:#343c52;--pt:#ece5d8;--pa:#d3bc8e}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 var(--bs)/var(--lh) var(--bf);color:var(--ink);background:repeating-conic-gradient(rgba(0,0,0,.05) 0 25%,transparent 0 50%) 0 0/32px 32px var(--bg);transition:background-color .3s,color .3s}
-[data-skin=genshin] body{background:radial-gradient(circle at 50% 0,rgba(211,188,142,.3),transparent 60%) no-repeat fixed var(--bg)}
 h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);line-height:1.45}
 h1{font-size:var(--h1);margin-bottom:1.2rem;text-shadow:var(--ts)}
 h2{font-size:var(--h2);margin-bottom:.8rem;text-shadow:var(--ts)}
 h3{font-size:var(--h3);margin-bottom:.4rem}
 .p h1,.p h2,.sign h3{text-shadow:none}
 a{color:inherit}
-.wrap{width:min(1040px,90%);margin:0 auto}
+.wrap{width:76%;margin:0 auto}@media(max-width:700px){.wrap{width:92%}}
 section{padding:5rem 0}
 .lead{color:var(--mute);max-width:56ch;margin-bottom:2.2rem}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .p,.slot,.card,.sign,.icon-btn,.btn,.flip .f,.flip .b{border:var(--bw) solid;border-color:var(--bev);border-radius:var(--rad);box-shadow:var(--ol)}
 .p,.slot,.card,.sign{background:var(--panel);color:var(--pt)}
 nav{position:sticky;top:0;z-index:50;background:var(--panel);color:var(--pt);border-bottom:4px solid #000}
-[data-skin=genshin] nav{border-bottom:1px solid var(--acc)}
 .nav{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:1rem}
 .logo{font-family:var(--hf);font-weight:var(--hw);font-size:calc(var(--mcs)*1.3);text-decoration:none;cursor:pointer}
 .links{display:flex;gap:1.1rem;align-items:center;font-family:var(--hf);font-size:var(--mcs)}
 .links a{text-decoration:none;opacity:.78}.links a:hover{opacity:1;color:var(--pa)}
 .icon-btn{background:var(--panel);color:var(--pt);width:36px;height:36px;cursor:pointer;font-size:1rem;line-height:1}
 @media(max-width:860px){.links a:not(.keep){display:none}}
-.hero{padding:5rem 0 4rem;display:grid;gap:3rem;grid-template-columns:1.3fr 1fr;align-items:center}
+.hero{padding:5rem 0 4rem;display:grid;gap:3rem;grid-template-columns:1fr auto;align-items:start}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
 .hero p{color:var(--mute);max-width:46ch;margin-bottom:1.8rem}
 .btns{display:flex;gap:1rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.8rem 1.1rem;background:#6f6f6f;color:#fff;text-decoration:none;font-family:var(--hf);font-size:var(--mcs);line-height:1.5;text-shadow:2px 2px 0 #222;cursor:pointer;transition:transform .12s,filter .12s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
 .btn.o{background:var(--panel);color:var(--pt);text-shadow:none}
-[data-skin=genshin] .btn{background:var(--ink);color:var(--bg);text-shadow:none;border-radius:99px;padding:.7rem 1.5rem}
-[data-skin=genshin] .btn.o{background:var(--panel);color:var(--pt)}
-.flip{perspective:900px;cursor:pointer;aspect-ratio:4/5;max-width:340px;justify-self:center;width:100%}
-.flip>div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
-.flip.on>div{transform:rotateY(180deg)}
-.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
-.flip .f{display:grid;place-items:center;text-align:center;padding:1.5rem;background:var(--acc);color:#111;font-family:var(--hf);font-size:calc(var(--mcs)*1.3);line-height:2}
-.flip .b{transform:rotateY(180deg)}.flip img{width:100%;height:100%;object-fit:cover}
 .mc{font-family:var(--hf);font-size:var(--mcs);line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1.2rem;padding:4px}
 .ach{padding:1rem .8rem;text-align:center;cursor:pointer;transition:transform .12s;text-decoration:none;display:block}
@@ -62,13 +50,6 @@ nav{position:sticky;top:0;z-index:50;background:var(--panel);color:var(--pt);bor
 .hotbar{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}.hotbar span{padding:.5rem .7rem}
 .tip{position:fixed;z-index:99;pointer-events:none;background:#100010;color:#fff;border:3px solid #2a0a5e;padding:.7rem .9rem;max-width:260px;opacity:0;transition:opacity .1s}
 .tip b{color:#ffff55;display:block;margin-bottom:.3rem}.tip i{color:#aaa;font-style:normal}
-.toast{position:fixed;right:1rem;top:84px;z-index:200;display:flex;gap:.8rem;align-items:center;background:#313131;color:#fff;border:3px solid #000;padding:.8rem 1rem;max-width:calc(100vw - 2rem);transform:translateX(130%);transition:transform .5s}
-.toast.show{transform:none}.toast b{color:#ffff55}.toast .ic{font-size:1.8rem}
-[data-skin=genshin] .tip,[data-skin=genshin] .toast{background:#2b3040;color:#ece5d8;border:1px solid #d3bc8e;border-radius:8px}
-[data-skin=genshin] .tip b,[data-skin=genshin] .toast b{color:#d3bc8e}
-.prog{margin-top:1.6rem;max-width:380px}
-.bar{height:18px;background:#222;border:3px solid #000;margin-top:.5rem;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
-[data-skin=genshin] .bar{border:1px solid var(--acc);border-radius:99px}
 .tl{border-left:var(--bw) solid var(--ink);padding-left:1.8rem;display:grid;gap:2rem}
 .tl>div{position:relative;padding:1.2rem 1.4rem}
 .tl>div:before{content:"";position:absolute;left:-2.33rem;top:1.3rem;width:14px;height:14px;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
@@ -79,26 +60,47 @@ nav{position:sticky;top:0;z-index:50;background:var(--panel);color:var(--pt);bor
 .card:hover{transform:translateY(-3px);filter:brightness(1.07)}.card p{margin-top:.5rem}
 .meta{color:var(--pa);margin-bottom:.5rem}
 .tag{display:inline-block;border:2px solid currentColor;padding:0 .5rem;margin-right:.3rem;line-height:1.3}
-[data-skin=genshin] .tag{border-width:1px;border-radius:99px}
 .sign{max-width:420px;padding:1.6rem 2rem;background:#b8945f;color:#2a1c0a;text-align:center}
-.sign p{font-size:1.6em;margin-top:.4rem}
-[data-skin=genshin] .sign{background:var(--panel);color:var(--pt)}
+.sign ul{list-style:none;font-size:1.35em;display:inline-grid;gap:.3rem;margin-top:.8rem;text-align:left}
 .cta{padding:3rem 1.5rem;text-align:center}.cta p{margin:1rem auto 1.6rem;max-width:50ch}
-#post{display:none}.post{max-width:70ch;padding:2rem}.post h1{font-size:calc(var(--h1)*.75);margin:1rem 0}.post p{margin:1rem 0}.post h3{margin-top:1.8rem}
-.back{background:none;border:0;color:var(--ink);font-family:var(--hf);font-size:var(--mcs);cursor:pointer;margin-bottom:1.5rem}.back:hover{color:var(--acc)}
 footer{border-top:var(--bw) solid var(--ink);padding:2rem 0;text-align:center;color:var(--mute)}
-.badge{margin-top:2rem}
+
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.r{opacity:1;transform:none}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:300}.modal.show{display:grid}
 .box{background:#14161c;color:#eee;border-radius:12px;padding:2rem;width:min(92%,760px);max-height:85vh;overflow:auto;font:15px/1.5 system-ui,sans-serif}
 .box input{width:100%;padding:.7rem;margin:1rem 0;text-align:center;background:#000;color:#fff;border:1px solid #444;border-radius:6px}
 table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;border-bottom:1px solid #2a2d36;text-align:left}
+
+.side{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.avatar{width:120px;height:120px;object-fit:cover;display:block;border:3px solid;border-color:var(--bev);box-shadow:var(--ol)}
+.gi{display:block;width:56px;height:56px;margin:0 auto .8rem}.gi svg,.gi img{width:100%;height:100%;object-fit:contain;display:block}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;left:0;width:32px;height:32px;background:#fff;opacity:.6;box-shadow:32px 0 #fff,64px 0 #fff,96px 0 #fff,32px -32px #fff,64px -32px #fff;animation:drift 100s linear infinite;transform:translateX(-200px) scale(var(--s,1))}
+[data-theme=dark] .cloud{opacity:.1}
+.cloud:nth-child(1){top:8%;animation-delay:-30s}
+.cloud:nth-child(2){top:30%;--s:1.6;animation-duration:140s;animation-delay:-90s}
+.cloud:nth-child(3){top:55%;--s:.8;animation-duration:80s;animation-delay:-10s}
+.cloud:nth-child(4){top:75%;--s:1.2;animation-duration:120s;animation-delay:-60s}
+@keyframes drift{to{transform:translateX(calc(100vw + 200px)) scale(var(--s,1))}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none;transform:translateX(30vw)}}
+.book{position:relative;width:100%;max-width:980px;margin:0 auto;height:clamp(420px,52vw,560px);perspective:2200px}
+.book:before{content:"";position:absolute;inset:-14px;background:#6b4a22;border:4px solid #000;box-shadow:inset 0 0 0 4px #8a5a35}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,0,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.pgf,.pgb{position:absolute;inset:0;backface-visibility:hidden;background:#f1e4c3;color:#2a1c0a;overflow:auto;padding:1.4rem 1.6rem 2.6rem;border:2px solid #5b3f1c}
+.pgf{background-image:linear-gradient(90deg,rgba(0,0,0,.2),transparent 7%)}
+.pgb{transform:rotateY(180deg);background-image:linear-gradient(270deg,rgba(0,0,0,.2),transparent 7%)}
+.pgc h3,.pgc h4{margin:.8rem 0 .4rem;font-size:.8rem}.pgc p{margin:.6rem 0}.pgc ol{padding-left:1.4rem}.pgc .meta{color:#5b3f1c}.pgc .btn{margin-top:1rem}
+.pn{position:absolute;bottom:.7rem;left:0;right:0;text-align:center;opacity:.6}
+.cov{display:grid;place-content:center;text-align:center;height:100%;gap:1rem}.hint{opacity:.7;font-size:.9em}
+.book.narrow:before{inset:-8px}.narrow .leaf{width:100%;left:0}.narrow .leaf.flipped{transform:rotateY(-100deg);opacity:0;pointer-events:none}
+.bkbtn{display:flex;gap:1rem;justify-content:center;align-items:center;margin-top:2.2rem}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
-<div class="toast mc" id="toast" role="status"><span class="ic" id="tIc"></span><div><b id="tH">Advancement Made!</b><br><span id="tTx"></span></div></div>
+<div id="bg" aria-hidden="true"><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i></div>
 <div class="tip mc" id="tip"></div>
 
 <nav><div class="wrap nav">
@@ -107,7 +109,6 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
     <a href="#journey">Journey</a><a href="#achievements">Achievements</a><a href="#work">Work</a><a href="#games">Games</a><a href="#blog">Blog</a>
     <a href="Lim_Sean_Shen_CV.pdf" target="_blank">Resume</a>
     <a class="keep" href="#contact">Contact</a>
-    <button class="icon-btn" id="skin" aria-label="Switch design">✨</button>
     <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
   </div>
 </div></nav>
@@ -124,14 +125,9 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
         <a class="btn o" href="Lim_Sean_Shen_CV.pdf" download>Download CV</a>
         <a class="btn o" href="#blog">Read the blog</a>
       </div>
-      <div class="hotbar mc" aria-label="Skills">
-        <span class="slot">Python</span><span class="slot">SQL</span><span class="slot">Machine Learning</span><span class="slot">GenAI</span><span class="slot">Data Visualization</span>
-      </div>
+      <div class="hotbar mc" aria-label="Skills"><span class="slot">Python</span><span class="slot">SQL</span><span class="slot">Machine Learning</span><span class="slot">GenAI</span><span class="slot">Data Visualization</span><span class="slot">Computer Science</span><span class="slot">Mihoyo Games Player</span><span class="slot">T1 Faker Fan</span><span class="slot">Claude Please Sponsor Me</span><span class="slot">Anime Lover</span></div>
     </div>
-    <div class="flip r" id="flip" tabindex="0" role="button" aria-label="Flip to reveal photo"><div>
-      <div class="f">CLICK TO<br>REVEAL<br>MY FACE</div>
-      <div class="b"><img src="profile.jpg" alt="Lim Sean Shen" onerror="this.src='https://ui-avatars.com/api/?name=Sean+Shen&background=4f8f3a&color=fff&size=500'"></div>
-    </div></div>
+    <div class="side"><img class="avatar" src="profile.jpg" alt="Lim Sean Shen" onerror="this.src='https://ui-avatars.com/api/?name=Sean+Shen&background=4f8f3a&color=fff&size=240'"><div><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="15031ea5-a450-4cc4-bead-74be1dd7f1a3" data-share-badge-host="https://www.credly.com"></div><script async src="//cdn.credly.com/assets/utilities/embed.js"></script></div></div>
   </div>
 </div>
 
@@ -147,12 +143,10 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 
 <section id="achievements"><div class="wrap">
   <h2>Achievements</h2>
-  <p class="lead">Hover for details, click a card to open its certificate. Unlock them all.</p>
+  <p class="lead">Hover for details, click a card to open its certificate.</p>
   <div class="grid" id="achGrid"></div>
-  <div class="prog mc"><span id="progTx">0 / 0 unlocked</span><div class="bar"><i id="progBar"></i></div></div>
-  <div class="badge">
-    <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="15031ea5-a450-4cc4-bead-74be1dd7f1a3" data-share-badge-host="https://www.credly.com"></div><script async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-  </div>
+  
+  
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -174,10 +168,11 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 
 <section id="blog"><div class="wrap">
   <h2>Blog</h2><p class="lead">In Construction...</p>
-  <div class="cards" id="posts"></div>
+  <div class="book" id="book"></div>
+  <div class="bkbtn"><button class="btn o" id="prev">◀ Prev</button><span class="mc" id="pgno"></span><button class="btn" id="next">Next ▶</button></div>
 </div></section>
 
-<section id="wish"><div class="wrap"><div class="sign r"><h3>What I want to do</h3><p>✈️ Travel</p></div></div></section>
+<section id="wish"><div class="wrap"><div class="sign r"><h3>What I want to do</h3><ul><li>✈️ Travel</li><li>🎓 Further study</li><li>🏢 Establish a company</li><li>🧭 Exploring more...</li></ul></div></div></section>
 
 <section id="contact"><div class="wrap"><div class="cta p r">
   <h2>Ready to scale your data strategy?</h2>
@@ -189,7 +184,6 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 </div></div></section>
 </main>
 
-<main id="post"><div class="wrap" style="padding:4rem 0"><button class="back" id="back">← All posts</button><article class="post p" id="postBody"></article></div></main>
 
 <footer>© 2026 Lim Sean Shen. Built with care.</footer>
 
@@ -203,7 +197,7 @@ const ACH=[
  {i:'🏆',t:'Nanning Comp',d:'Participated in the Nanning innovation competition (TAR UMT & CBIEV).',l:'Nanning Competition.pdf'},
  {i:'🎤',t:'Symposium Speaker',d:'International Joint Student Research Symposium, BINUS University.',l:'[E-Certificate] Lim Sean Shen -International Joint Student Reseach Symposium.pdf'},
  {i:'🚀',t:'Commercialiser',d:'AsiaTech commercialization certificate.',l:'AsiaTech Cert.pdf'},
- {i:'📚',t:'IEEE Author',d:'Published research paper, 2025.'},
+ {i:'📚',t:'IEEE Author',d:'Published research paper, 2025. Click to read it.',l:'https://ieeexplore.ieee.org/document/11256086'},
  {i:'🎓',t:"Dean's List",d:'CGPA 3.7175 with consistent Dean’s List results.'},
  {i:'🥇',t:'Top 5 Capstone',d:'Ranked in the top 5 of the Capstone Project.'},
  {i:'🔒',t:'Next: Master’s',d:'Unlocks when the next chapter begins.',x:1}
@@ -211,54 +205,49 @@ const ACH=[
 const POSTS=[
  {id:'welcome',t:'Welcome: why I started writing',d:'2026-01-10',g:['Personal'],s:'What this blog is for and what to expect.',b:['I have spent years turning raw numbers into decisions. This blog is where I share what worked, what broke, and what I learned.','### What you will find','Project write-ups, short tutorials in SQL and Python, and honest notes from my internship and research.','Replace this text with your own writing, since each post is just an entry in the POSTS array.']},
  {id:'bi-dashboard',t:'Building a BI dashboard across multiple databases',d:'2026-02-03',g:['BI','SQL'],s:'How I aggregated several sources into one live view.',b:['The goal was simple: one dashboard, many databases, no manual exports.','### Approach','Normalise each source first, define shared metrics once, then connect the visual layer. Clean UI matters as much as clean data.','Add your screenshots, queries and lessons here.']},
- {id:'ieee',t:'From capstone to IEEE paper',d:'2026-03-15',g:['Research'],s:'What it took to turn a student project into a publication.',b:['Publishing taught me more about clear thinking than any lecture.','### Lessons','Start the write-up early, keep experiments reproducible, and ask for feedback often.','Add your own story and link the paper here.']}
+ {id:'ieee',t:'From capstone to IEEE paper',d:'2026-03-15',g:['Research'],s:'What it took to turn a student project into a publication.',u:'https://ieeexplore.ieee.org/document/11256086',b:['Publishing taught me more about clear thinking than any lecture.','### Lessons','Start the write-up early, keep experiments reproducible, and ask for feedback often.','My paper is published on IEEE Xplore, so you can read it in full.']}
 ];
 /* ---- Helpers ---- */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* theme */
 const root=document.documentElement;root.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
-/* skin */
-const sk=$('#skin'),setSk=k=>{root.dataset.skin=k;sk.textContent=k==='genshin'?'⛏️':'✨';sk.title=k==='genshin'?'Switch to Minecraft look':'Switch to Genshin look';try{localStorage.setItem('skin',k)}catch(e){}};
-setSk(localStorage.getItem('skin')==='genshin'?'genshin':'minecraft');
-sk.onclick=()=>setSk(root.dataset.skin==='genshin'?'minecraft':'genshin');
-/* flip */
-const fl=$('#flip');fl.onclick=()=>fl.classList.toggle('on');fl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.click()}};
 /* achievements */
-let seen=new Set(JSON.parse(localStorage.getItem('ach')||'[]'));
 const grid=$('#achGrid'),tip=$('#tip');
 ACH.forEach((a,n)=>{
- const el=document.createElement(a.l?'a':'div');el.className='ach slot mc'+(a.x&&!seen.has(n)?' locked':'');
+ const el=document.createElement(a.l?'a':'div');el.className='ach slot mc'+(a.x?' locked':'');
  if(a.l){el.href=encodeURI(a.l);el.target='_blank';el.rel='noopener'}
  el.innerHTML=`<span class="ic">${a.i}</span>${esc(a.t)}`;
  el.onmousemove=e=>{tip.innerHTML=`<b>${esc(a.t)}</b>${esc(a.d)}<br><i>${a.x?'Locked':'Unlocked'}</i>`;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=e.clientY+14+'px'};
  el.onmouseleave=()=>tip.style.opacity=0;
- el.onclick=()=>{if(!a.x)unlock(n,a)};
  grid.appendChild(el);
 });
-function prog(){const total=ACH.filter(a=>!a.x).length,got=[...seen].filter(n=>!ACH[n].x).length;$('#progTx').textContent=`${got} / ${total} unlocked`;$('#progBar').style.width=(total?got/total*100:0)+'%'}
-function toast(ic,tx){$('#tH').textContent=root.dataset.skin==='genshin'?'Achievement Unlocked!':'Advancement Made!';$('#tIc').textContent=ic;$('#tTx').textContent=tx;const t=$('#toast');t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200)}
-function unlock(n,a){if(seen.has(n))return;seen.add(n);try{localStorage.setItem('ach',JSON.stringify([...seen]))}catch(e){}prog();toast(a.i,a.t)}
-prog();
-/* unlock by exploring: scroll to sections */
-const sec={journey:[0,'📜','Time Traveller'],work:[1,'⛏️','Miner of Projects']};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const s=sec[e.target.id];if(s&&!seen.has('s'+s[0])){seen.add('s'+s[0]);toast(s[1],s[2])}}}),{threshold:.15});
-document.querySelectorAll('.r,section').forEach(e=>io.observe(e));
 /* games */
-function tipOn(el,t,d,st){el.onmousemove=e=>{tip.innerHTML=`<b>${esc(t)}</b>${esc(d)}<br><i>${esc(st)}</i>`;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=e.clientY+14+'px'};el.onmouseleave=()=>tip.style.opacity=0}
-const GAMES=[['🌬️','Genshin Impact','Open-world action RPG'],['🚂','Honkai: Star Rail','Turn-based space fantasy RPG'],['⛏️','Minecraft','Sandbox building and survival'],['⚔️','League of Legends','5v5 team strategy MOBA'],['🌧️','Risk of Rain 2','Co-op roguelike shooter']];
-GAMES.forEach(([i,t,d])=>{const el=document.createElement('div');el.className='ach gm slot mc';el.innerHTML=`<span class="ic">${i}</span>${esc(t)}<small>${esc(d)}</small>`;tipOn(el,t,d,'I play this');$('#gameGrid').appendChild(el)});
-/* blog */
-const posts=$('#posts');
-POSTS.forEach(p=>{const a=document.createElement('a');a.className='card r';a.href='#post/'+p.id;
- a.innerHTML=`<div class="meta">${new Date(p.d).toLocaleDateString('en',{year:'numeric',month:'short',day:'numeric'})} ${p.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p>`;posts.appendChild(a)});
-function route(){
- const m=location.hash.match(/^#post\/(.+)$/),p=m&&POSTS.find(x=>x.id===m[1]);
- $('#main').style.display=p?'none':'';$('#post').style.display=p?'block':'none';
- if(p){$('#postBody').innerHTML=`<div class="meta">${p.d} ${p.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div><h1>${esc(p.t)}</h1>`+p.b.map(x=>x.startsWith('### ')?`<h3>${esc(x.slice(4))}</h3>`:`<p>${esc(x)}</p>`).join('');document.title=p.t+' | Sean Shen';scrollTo(0,0);toast('📖','Bookworm')}
-}
-addEventListener('hashchange',route);route();
-$('#back').onclick=()=>{location.hash='#blog'};
+const PX=r=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges">${r.map((row,y)=>[...row].map((c,x)=>`<rect x="${x}" y="${y}" width="1" height="1" fill="${{G:'#5aa02c',g:'#3f7d20',D:'#8a5a35',d:'#6b4326'}[c]}"/>`).join('')).join('')}</svg>`;
+const GAMES=[
+ ['Genshin Impact','genshin','<svg viewBox="0 0 24 24"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#8fd3ff" stroke="#2a4a7a" stroke-width="1.2"/></svg>'],
+ ['Honkai: Star Rail','hsr','<svg viewBox="0 0 24 24"><path d="M12 2l7 10-7 10-7-10z" fill="#b48cff" stroke="#3a2a6a" stroke-width="1.2"/><path d="M12 2v20M5 12h14" stroke="#fff" stroke-width=".8"/></svg>'],
+ ['Minecraft','minecraft',PX(['GGgGGGgG','GGGGgGGG','DGDDDGDD','DDdDDDdD','DDDDdDDD','dDDDDDDd','DDDdDDDD','DDDDDDdD'])],
+ ['League of Legends','lol','<svg viewBox="0 0 24 24"><path fill="#C28F2C" d="m1.912 0 1.212 2.474v19.053L1.912 24h14.73l1.337-4.682H8.33V0ZM12 1.516c-.913 0-1.798.112-2.648.312v1.74a9.738 9.738 0 0 1 2.648-.368c5.267 0 9.536 4.184 9.536 9.348a9.203 9.203 0 0 1-2.3 6.086l-.273.954-.602 2.112c2.952-1.993 4.89-5.335 4.89-9.122C23.25 6.468 18.213 1.516 12 1.516Zm0 2.673c-.924 0-1.814.148-2.648.414v13.713h8.817a8.246 8.246 0 0 0 2.36-5.768c0-4.617-3.818-8.359-8.529-8.359zM2.104 7.312A10.858 10.858 0 0 0 .75 12.576c0 1.906.492 3.7 1.355 5.266z"/></svg>'],
+ ['Risk of Rain 2','ror2','<svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0c0-5-7-13-7-13z" fill="#4fa8e8" stroke="#1d4f7a" stroke-width="1.2"/></svg>']];
+GAMES.forEach(([t,f,svg])=>{const el=document.createElement('div');el.className='ach gm slot mc';const ic=document.createElement('span');ic.className='gi';ic.innerHTML=svg;const im=new Image();im.alt='';im.src='logos/'+f+'.png';im.onload=()=>{ic.textContent='';ic.appendChild(im)};el.appendChild(ic);el.append(t);$('#gameGrid').appendChild(el)});
+/* blog book */
+const fmt=d=>new Date(d).toLocaleDateString('en',{year:'numeric',month:'short',day:'numeric'});
+const bk=$('#book'),nar=matchMedia('(max-width:700px)');let cur=0,leaves=[];
+function pages(){return [`<div class="cov"><h3>Sean's Notebook</h3><p>Notes on data, analytics and life.</p><p class="hint">Click the right page to turn →</p></div>`,
+ `<h3>Contents</h3><ol>${POSTS.map((p,i)=>`<li>${esc(p.t)} (p.${i+3})</li>`).join('')}</ol>`,
+ ...POSTS.map(p=>`<div class="meta">${fmt(p.d)} ${p.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div><h3>${esc(p.t)}</h3>`+p.b.map(x=>x.startsWith('### ')?`<h4>${esc(x.slice(4))}</h4>`:`<p>${esc(x)}</p>`).join('')+(p.u?`<a class="btn" href="${p.u}" target="_blank" rel="noopener">Read the paper on IEEE Xplore</a>`:'')),
+ `<h3>The End</h3><p>More stories coming soon.</p>`]}
+const pgH=(h,n)=>`<div class="pgc">${h}</div><span class="pn">${n}</span>`;
+function build(){const P=pages();if(!nar.matches&&P.length%2)P.push('');const n=nar.matches?P.length:P.length/2;
+ bk.className='book'+(nar.matches?' narrow':'');bk.innerHTML='';leaves=[];
+ for(let i=0;i<n;i++){const l=document.createElement('div');l.className='leaf';
+  l.innerHTML=nar.matches?`<div class="pgf">${pgH(P[i],i+1)}</div>`:`<div class="pgf">${pgH(P[2*i],2*i+1)}</div><div class="pgb">${pgH(P[2*i+1],2*i+2)}</div>`;
+  l.onclick=e=>{if(e.target.closest('a'))return;go(l.classList.contains('flipped')?-1:1)};bk.appendChild(l);leaves.push(l)}
+ go(0)}
+function go(d){const mx=nar.matches?leaves.length-1:leaves.length;cur=Math.max(0,Math.min(mx,cur+d));
+ leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.style.zIndex=i<cur?i:leaves.length-i});$('#pgno').textContent=cur+' / '+mx}
+$('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);nar.onchange=build;build();
 /* admin triggers (5 clicks on logo or Ctrl/Cmd+Alt+D) */
 let clicks=0,ct;const askPass=()=>{$('#passIn').value='';$('#passErr').style.display='none';$('#pass').classList.add('show');setTimeout(()=>$('#passIn').focus(),80);clicks=0};
 $('#logo').addEventListener('click',()=>{clicks++;clearTimeout(ct);if(clicks>=5)askPass();else ct=setTimeout(()=>clicks=0,1500)});
