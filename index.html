@@ -35,7 +35,7 @@ nav{position:sticky;top:0;z-index:50;background:var(--panel);color:var(--pt);bor
 @media(max-width:860px){.links a:not(.keep){display:none}}
 .hero{padding:5rem 0 4rem;display:grid;gap:3rem;grid-template-columns:1fr auto;align-items:start}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
-.hero p{color:var(--mute);max-width:46ch;margin-bottom:1.8rem}
+.hero p{color:var(--mute);max-width:none;margin-bottom:1.8rem}
 .btns{display:flex;gap:1rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.8rem 1.1rem;background:#6f6f6f;color:#fff;text-decoration:none;font-family:var(--hf);font-size:var(--mcs);line-height:1.5;text-shadow:2px 2px 0 #222;cursor:pointer;transition:transform .12s,filter .12s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
@@ -74,7 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 
 .side{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
 .avatar{width:120px;height:120px;object-fit:cover;display:block;border:3px solid;border-color:var(--bev);box-shadow:var(--ol)}
-.gi{display:block;width:56px;height:56px;margin:0 auto .8rem}.gi svg,.gi img{width:100%;height:100%;object-fit:contain;display:block}
+.gi{display:block;width:76px;height:76px;margin:0 auto .8rem}.gi svg,.gi img{width:100%;height:100%;object-fit:contain;display:block}
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .cloud{position:absolute;left:0;width:32px;height:32px;background:#fff;opacity:.6;box-shadow:32px 0 #fff,64px 0 #fff,96px 0 #fff,32px -32px #fff,64px -32px #fff;animation:drift 100s linear infinite;transform:translateX(-200px) scale(var(--s,1))}
 [data-theme=dark] .cloud{opacity:.1}
@@ -96,6 +96,19 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 .cov{display:grid;place-content:center;text-align:center;height:100%;gap:1rem}.hint{opacity:.7;font-size:.9em}
 .book.narrow:before{inset:-8px}.narrow .leaf{width:100%;left:0}.narrow .leaf.flipped{transform:rotateY(-100deg);opacity:0;pointer-events:none}
 .bkbtn{display:flex;gap:1rem;justify-content:center;align-items:center;margin-top:2.2rem}
+.hotbar .br{flex-basis:100%;height:0}
+.btn svg{width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:.6rem;fill:currentColor}
+.bslot{padding:1rem;text-align:center}.bslot img{display:block;width:180px;max-width:100%;height:auto;margin:0 auto .6rem}.bslot a{color:var(--pa)}
+.certs{display:none;margin-top:1.4rem;padding:1rem;gap:.7rem}.certs.open{display:grid}.certs a{color:var(--pa)}
+html.pic{--ink:#f6f6f6;--mute:#e6e6e6}
+#bg.pic{background-size:cover;background-position:center}
+#bg.pic:not(.stars):after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
+#bg.pic .cloud{display:none}
+#bg.stars{background:#0b1026}
+#bg.stars:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(3px 3px at 140px 60px,#ffd,transparent),radial-gradient(2px 2px at 180px 170px,#fff,transparent);background-size:200px 200px;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.box h4{font:600 .95rem system-ui,sans-serif;color:#9ad17a;margin:.2rem 0 .5rem}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
 </style>
 <script src="config.js"></script>
 </head>
@@ -106,9 +119,10 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 <nav><div class="wrap nav">
   <a class="logo" href="#home" id="logo">Sean Shen</a>
   <div class="links">
-    <a href="#journey">Journey</a><a href="#achievements">Achievements</a><a href="#work">Work</a><a href="#games">Games</a><a href="#blog">Blog</a>
+    <a href="#journey">Journey</a><a href="#achievements">Achievements</a><a href="#badges">Badges</a><a href="#work">Work</a><a href="#games">Games</a><a href="#blog">Blog</a>
     <a href="Lim_Sean_Shen_CV.pdf" target="_blank">Resume</a>
     <a class="keep" href="#contact">Contact</a>
+    <button class="icon-btn" id="bgbtn" aria-label="Change background" title="Change background">🖼️</button>
     <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
   </div>
 </div></nav>
@@ -119,22 +133,24 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
     <div class="r">
       <h1>Welcome to my website</h1>
       <p>I'm <strong>Lim Sean Shen</strong>, a data science graduate looking for roles in data science, business analytics and data analytics.</p>
-      <p>I am looking for opportunities to pursue a master degree in overseas.</p>
+      <p>I am looking for opportunities to pursue a master degree in overseas, or opportunities to work in the field of data science (practical and research), local or overseas.</p>
       <div class="btns">
         <a class="btn" href="#work">See my work</a>
         <a class="btn o" href="Lim_Sean_Shen_CV.pdf" download>Download CV</a>
         <a class="btn o" href="#blog">Read the blog</a>
       </div>
-      <div class="hotbar mc" aria-label="Skills"><span class="slot">Python</span><span class="slot">SQL</span><span class="slot">Machine Learning</span><span class="slot">GenAI</span><span class="slot">Data Visualization</span><span class="slot">Computer Science</span><span class="slot">Mihoyo Games Player</span><span class="slot">T1 Faker Fan</span><span class="slot">Claude Please Sponsor Me</span><span class="slot">Anime Lover</span></div>
+      <div class="hotbar mc" aria-label="Skills"><span class="slot">Python</span><span class="slot">SQL</span><span class="slot">Machine Learning</span><span class="slot">GenAI</span><span class="slot">Data Visualization</span><span class="slot">Computer Science</span><span class="slot">Claude Please Sponsor Me</span><i class="br"></i>
+        <span class="slot">Mihoyo Games Player</span><span class="slot">T1 Faker Fan</span><span class="slot">Anime Lover</span><span class="slot">PokeSurvivor Player</span><span class="slot">Aram Mayhem Enjoyer</span><span class="slot">Real Man Stan Twice (or maybe Itzy and Nmixx)</span><span class="slot">When will I achieve financial independence?</span></div>
     </div>
-    <div class="side"><img class="avatar" src="profile.jpg" alt="Lim Sean Shen" onerror="this.src='https://ui-avatars.com/api/?name=Sean+Shen&background=4f8f3a&color=fff&size=240'"><div><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="15031ea5-a450-4cc4-bead-74be1dd7f1a3" data-share-badge-host="https://www.credly.com"></div><script async src="//cdn.credly.com/assets/utilities/embed.js"></script></div></div>
+    <div class="side"><img class="avatar" src="profile.jpg" alt="Lim Sean Shen" onerror="this.src='https://ui-avatars.com/api/?name=Sean+Shen&background=4f8f3a&color=fff&size=240'"></div>
   </div>
 </div>
 
 <section id="journey"><div class="wrap">
   <h2>My Journey</h2><p class="lead">The roadmap of my professional and academic evolution.</p>
   <div class="tl">
-    <div class="r p"><small>Current</small><h3>TBD</h3><h4>Penang, Malaysia</h4><p>Currently working, trying to pursue a master degree in oversea......</p></div>
+    <div class="r p"><small>June / July 2027</small><h3>TBD</h3><h4>Perhaps overseas?</h4><p>I would like to pursue a master degree or overseas job to improve myself and gain a better experience. Always welcome to approach me via contact as below.</p></div>
+    <div class="r p"><small>Apr 2026 - May 2027 (Decided)</small><h3>Sales Support Engineer</h3><h4>Penang, Malaysia</h4><p>Currently working in MNC as sales support engineer, but I will quit this job in May 2027 because I want to pursue for further opportunities in master degree or overseas work. Just a purely personal decision to try to improve myself.</p></div>
     <div class="r p"><small>Jun 2025 – Dec 2025</small><h3>Data Analyst Internship</h3><h4>CBIEV, TARUMT</h4><p>Developed automation systems for project tracking and managed sentiment analysis for governmental projects, streamlining decision-making workflows.</p></div>
     <div class="r p"><small>Nov 2022 – Dec 2025</small><h3>Bachelor of Data Science</h3><h4>TARUMT (CGPA: 3.7175)</h4><p>Achieved Top 5 Capstone, secured an IEEE Publication, and delivered presentations on international stages.</p></div>
     <div class="r p"><small>Sep 2021 – Sep 2022</small><h3>Foundation in Computing</h3><h4>TARUMT (CGPA: 3.7333)</h4><p>Built a highly rigorous and solid foundation in core computing principles, algorithms, and programming.</p></div>
@@ -145,19 +161,28 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
   <h2>Achievements</h2>
   <p class="lead">Hover for details, click a card to open its certificate.</p>
   <div class="grid" id="achGrid"></div>
+  <div class="slot mc certs" id="certs"><b>Certificates</b>
+    <a href="Nanning%20Competition.pdf" target="_blank">Nanning Competition (TAR UMT &amp; CBIEV)</a>
+    <a href="%5BE-Certificate%5D%20Lim%20Sean%20Shen%20-International%20Joint%20Student%20Reseach%20Symposium.pdf" target="_blank">International Joint Student Research Symposium, BINUS</a>
+    <a href="AsiaTech%20Cert.pdf" target="_blank">AsiaTech Commercialization</a></div>
   
   
+</div></section>
+
+<section id="badges"><div class="wrap">
+  <h2>Badges</h2><p class="lead">Digital credentials I have earned.</p>
+  <div class="hotbar"><div class="slot mc bslot"><a href="https://www.credly.com/badges/15031ea5-a450-4cc4-bead-74be1dd7f1a3" target="_blank" rel="noopener"><img src="SAS_badge.png" alt="SAS badge" onerror="this.outerHTML='&lt;span&gt;Put SAS_badge.png in the same folder as index.html&lt;/span&gt;'"></a><br><a href="https://www.credly.com/badges/15031ea5-a450-4cc4-bead-74be1dd7f1a3" target="_blank" rel="noopener">View on Credly</a></div></div>
 </div></section>
 
 <section id="work"><div class="wrap">
   <h2>Selected work</h2><p class="lead">Data engineering, visualisation and AI in practice.</p>
   <div class="cards">
-    <a class="card r" href="https://github.com/GiDerAce6969/FYP-Campaign-Optimization" target="_blank" rel="noopener">
-      <div class="meta"><span class="tag">GenAI</span><span class="tag">Streamlit</span></div>
-      <h3>AI-Driven Campaign Optimization</h3><p>Generative AI and Streamlit turn campaign data into clear, data-backed marketing decisions. View the repository.</p></a>
-    <a class="card r" href="#blog">
-      <div class="meta"><span class="tag">BI</span><span class="tag">UI/UX</span></div>
-      <h3>Business Intelligence Dashboard</h3><p>A BI platform that aggregates multiple databases into one real-time, easy-to-read view. Read the write-up.</p></a>
+    <a class="card r" href="https://github.com/GiDerAce6969/Player-Analysis-Demo" target="_blank" rel="noopener">
+      <div class="meta"><span class="tag">GenAI</span><span class="tag">Python</span></div>
+      <h3>User-Analysis Research Demo</h3><p>A simple demo on how to perform user analysis using Python with implemetation of LLM for analysis report generation.</p></a>
+    <a class="card r" href="https://github.com/GiDerAce6969/Business-Intelligence-Dashboard" target="_blank" rel="noopener">
+      <div class="meta"><span class="tag">BI</span><span class="tag">HTML/CSS/JAVASCRIPT</span></div>
+      <h3>Business Intelligence Dashboard</h3><p>A BI platform on browser to upload any dataset and illustrate the performace based on dataset.</p></a>
   </div>
 </div></section>
 
@@ -172,14 +197,18 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
   <div class="bkbtn"><button class="btn o" id="prev">◀ Prev</button><span class="mc" id="pgno"></span><button class="btn" id="next">Next ▶</button></div>
 </div></section>
 
-<section id="wish"><div class="wrap"><div class="sign r"><h3>What I want to do</h3><ul><li>✈️ Travel</li><li>🎓 Further study</li><li>🏢 Establish a company</li><li>🧭 Exploring more...</li></ul></div></div></section>
+<section id="wish"><div class="wrap">
+  <h2>What I want to do</h2>
+  <div class="hotbar mc"><span class="slot">✈️ Travel around the world</span><span class="slot">📖 Publish book</span><span class="slot">🎙️ Make podcast</span><span class="slot">💰 Achieve financial freedom and independence</span><span class="slot">🎧 Learn EDM music</span><span class="slot">🧭 Exploring more...</span></div>
+</div></section>
 
 <section id="contact"><div class="wrap"><div class="cta p r">
-  <h2>Ready to scale your data strategy?</h2>
-  <p>Currently exploring Master's Degree programs in data science or business analysis, full-time engineering roles, and exciting industry collaborations.</p>
+  <h2>Always free to contact me</h2>
+  <p>Currently exploring Master's Degree programs in data science | business analytics, or working opportunities in overseas, in data science related roles.</p>
   <div class="btns" style="justify-content:center">
-    <a class="btn" href="mailto:sslim1684@gmail.com">Contact via Email</a>
-    <a class="btn o" href="https://www.linkedin.com/in/lim-sean-shen-501b91352/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn" href="mailto:sslim1684@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Email</a>
+    <a class="btn o" href="https://www.linkedin.com/in/lim-sean-shen-501b91352/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+    <a class="btn o" href="https://github.com/GiDerAce6969" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
   </div>
 </div></div></section>
 </main>
@@ -188,30 +217,42 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.6rem;b
 <footer>© 2026 Lim Sean Shen. Built with care.</footer>
 
 <div class="modal" id="pass"><div class="box" style="max-width:340px;text-align:center"><h3>Admin access</h3><input type="password" id="passIn" placeholder="Passcode"><p id="passErr" style="color:#f87171;display:none">Incorrect passcode.</p><button class="btn" id="passGo">Unlock</button></div></div>
-<div class="modal" id="admin"><div class="box"><div style="display:flex;justify-content:space-between"><h3>Visitors</h3><button class="icon-btn" id="adminX" style="color:#fff">✕</button></div><p id="stats" style="margin:1rem 0">Loading…</p><table><thead><tr><th>Time</th><th>Device</th><th>IP / ISP</th><th>Referrer</th></tr></thead><tbody id="log"></tbody></table></div></div>
+<div class="modal" id="admin"><div class="box"><div style="display:flex;justify-content:space-between"><h3>Dashboard</h3><button class="icon-btn" id="adminX" style="color:#fff">✕</button></div><p id="stats" style="margin:1rem 0">Loading…</p>
+<div class="dgrid"><div><h4>Sections viewed</h4><div id="dSec"></div></div><div><h4>Clicks</h4><div id="dClk"></div></div><div><h4>Top locations</h4><div id="dLoc"></div></div></div>
+<h4 style="margin-top:1.4rem">Recent visitors</h4><table><thead><tr><th>Time</th><th>Device</th><th>IP / ISP</th><th>Referrer</th></tr></thead><tbody id="log"></tbody></table></div></div>
 
 <script>
 /* ---- Content: edit these arrays to add achievements and blog posts ---- */
 const ACH=[
- {i:'📜',t:'Derivatives Mastery',d:'Bursa Malaysia derivatives e-course.',l:'Derivatives eCourse From Fundamentals to Mastery.pdf'},
- {i:'🏆',t:'Nanning Comp',d:'Participated in the Nanning innovation competition (TAR UMT & CBIEV).',l:'Nanning Competition.pdf'},
- {i:'🎤',t:'Symposium Speaker',d:'International Joint Student Research Symposium, BINUS University.',l:'[E-Certificate] Lim Sean Shen -International Joint Student Reseach Symposium.pdf'},
- {i:'🚀',t:'Commercialiser',d:'AsiaTech commercialization certificate.',l:'AsiaTech Cert.pdf'},
  {i:'📚',t:'IEEE Author',d:'Published research paper, 2025. Click to read it.',l:'https://ieeexplore.ieee.org/document/11256086'},
  {i:'🎓',t:"Dean's List",d:'CGPA 3.7175 with consistent Dean’s List results.'},
  {i:'🥇',t:'Top 5 Capstone',d:'Ranked in the top 5 of the Capstone Project.'},
- {i:'🔒',t:'Next: Master’s',d:'Unlocks when the next chapter begins.',x:1}
+ {i:'🎤',t:'International Stage Speakers',d:'Nanning competition, BINUS symposium and AsiaTech commercialisation. Click to open the certificates.',c:1},
+ {i:'🔒',t:'Next: TBD',d:'To be decided.',x:1}
 ];
 const POSTS=[
- {id:'welcome',t:'Welcome: why I started writing',d:'2026-01-10',g:['Personal'],s:'What this blog is for and what to expect.',b:['I have spent years turning raw numbers into decisions. This blog is where I share what worked, what broke, and what I learned.','### What you will find','Project write-ups, short tutorials in SQL and Python, and honest notes from my internship and research.','Replace this text with your own writing, since each post is just an entry in the POSTS array.']},
- {id:'bi-dashboard',t:'Building a BI dashboard across multiple databases',d:'2026-02-03',g:['BI','SQL'],s:'How I aggregated several sources into one live view.',b:['The goal was simple: one dashboard, many databases, no manual exports.','### Approach','Normalise each source first, define shared metrics once, then connect the visual layer. Clean UI matters as much as clean data.','Add your screenshots, queries and lessons here.']},
- {id:'ieee',t:'From capstone to IEEE paper',d:'2026-03-15',g:['Research'],s:'What it took to turn a student project into a publication.',u:'https://ieeexplore.ieee.org/document/11256086',b:['Publishing taught me more about clear thinking than any lecture.','### Lessons','Start the write-up early, keep experiments reproducible, and ask for feedback often.','My paper is published on IEEE Xplore, so you can read it in full.']}
+ {id:'welcome',t:'Welcome: why I started writing',d:'2025-07-1',g:['Personal'],s:'What this blog is for and what to expect.',b:['This blog is where I share what worked, and what I learned.','### What you will find','Project write-ups, Personal reflections, and things that just basically what I willing to share']},
+ {id:'ieee',t:'From capstone to IEEE paper',d:'2025-09-15',g:['Research'],s:'What it took to turn a student project into a publication.',u:'https://ieeexplore.ieee.org/document/11256086',b:['Publishing taught me more about clear thinking than any lecture.','### Lessons','Start the write-up early, keep experiments reproducible, and ask for feedback often.','My paper is published on IEEE Xplore, so you can read it in full.']},
+ {id:'build a personal website',t:'Building a personal website',d:'2025-12-03',g:['Web Development'],s:'How I built this website from scratch.',b:['The goal was simple: a clean, responsive site that showcases my work, and also let people around the world know about me, and also this website is serving the purpose as personal cv as well','### Approach','Thank you Claude your design is so perfect, but of course I personally need the basic knowledge about html, css and javascript to write the functionalable website','Hope you all who are viewing this website can enjoy the design']},
+ {id:'write a book',t:'Writing a Book',d:'2026-9-27',g:['Writing'],s:'My experience writing my first book.',b:['I finally finish my first book! I am currently seeking for the publication for my book, either in local or global. This book is about financial advice and self-helping guide book, with theory explanation on how to build correct mindset and practical habits while pursuing financial freedom.', '### Approach','This book is written for the young people like me, while the target audience not specifically for young people, everyone in the world who need it will do. The purpose of writing this book is to share my idea about the financial concept and psychology of money. Hope each of you will achieve your own financial independence and freeedom goal in one day']},
+ {id:'tbd',t:'TBD',d:'yyyy-mm-dd',g:['TBD'],s:'Waiting to share something worth to share',b:['Please wait for the next update......']}
 ];
 /* ---- Helpers ---- */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* theme */
 const root=document.documentElement;root.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+/* tracking + background */
+window._q=[];window.track=(a,b)=>window._q.push([a,b]);
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)track('section',e.target.id)}),{threshold:.2});
+document.querySelectorAll('#home,section[id]').forEach(e=>tio.observe(e));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(/^(https?:|mailto:)|\.pdf/i.test(h))track('click',(a.textContent.trim()||h).slice(0,40))});
+const BGS=['clouds','stars','bg/bg1.jpg','bg/bg2.jpg','bg/bg3.jpg'];let bi=0;
+function setBg(i){const b=BGS[i],el=$('#bg'),img=b.includes('/');
+ const ok=()=>{el.className=b==='clouds'?'':'pic'+(b==='stars'?' stars':'');el.style.backgroundImage=img?`url("${b}")`:'';root.classList.toggle('pic',b!=='clouds');bi=i;try{localStorage.setItem('bg',i)}catch(e){}};
+ if(img){const im=new Image();im.onload=ok;im.onerror=()=>setBg((i+1)%BGS.length);im.src=b}else ok()}
+$('#bgbtn').onclick=()=>setBg((bi+1)%BGS.length);
+try{const sv=+localStorage.getItem('bg');if(sv>0&&sv<BGS.length)setBg(sv)}catch(e){}
 /* achievements */
 const grid=$('#achGrid'),tip=$('#tip');
 ACH.forEach((a,n)=>{
@@ -220,7 +261,7 @@ ACH.forEach((a,n)=>{
  el.innerHTML=`<span class="ic">${a.i}</span>${esc(a.t)}`;
  el.onmousemove=e=>{tip.innerHTML=`<b>${esc(a.t)}</b>${esc(a.d)}<br><i>${a.x?'Locked':'Unlocked'}</i>`;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=e.clientY+14+'px'};
  el.onmouseleave=()=>tip.style.opacity=0;
- grid.appendChild(el);
+ if(a.c){el.tabIndex=0;el.onclick=()=>$('#certs').classList.toggle('open')}grid.appendChild(el);
 });
 /* games */
 const PX=r=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges">${r.map((row,y)=>[...row].map((c,x)=>`<rect x="${x}" y="${y}" width="1" height="1" fill="${{G:'#5aa02c',g:'#3f7d20',D:'#8a5a35',d:'#6b4326'}[c]}"/>`).join('')).join('')}</svg>`;
@@ -229,7 +270,10 @@ const GAMES=[
  ['Honkai: Star Rail','hsr','<svg viewBox="0 0 24 24"><path d="M12 2l7 10-7 10-7-10z" fill="#b48cff" stroke="#3a2a6a" stroke-width="1.2"/><path d="M12 2v20M5 12h14" stroke="#fff" stroke-width=".8"/></svg>'],
  ['Minecraft','minecraft',PX(['GGgGGGgG','GGGGgGGG','DGDDDGDD','DDdDDDdD','DDDDdDDD','dDDDDDDd','DDDdDDDD','DDDDDDdD'])],
  ['League of Legends','lol','<svg viewBox="0 0 24 24"><path fill="#C28F2C" d="m1.912 0 1.212 2.474v19.053L1.912 24h14.73l1.337-4.682H8.33V0ZM12 1.516c-.913 0-1.798.112-2.648.312v1.74a9.738 9.738 0 0 1 2.648-.368c5.267 0 9.536 4.184 9.536 9.348a9.203 9.203 0 0 1-2.3 6.086l-.273.954-.602 2.112c2.952-1.993 4.89-5.335 4.89-9.122C23.25 6.468 18.213 1.516 12 1.516Zm0 2.673c-.924 0-1.814.148-2.648.414v13.713h8.817a8.246 8.246 0 0 0 2.36-5.768c0-4.617-3.818-8.359-8.529-8.359zM2.104 7.312A10.858 10.858 0 0 0 .75 12.576c0 1.906.492 3.7 1.355 5.266z"/></svg>'],
- ['Risk of Rain 2','ror2','<svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0c0-5-7-13-7-13z" fill="#4fa8e8" stroke="#1d4f7a" stroke-width="1.2"/></svg>']];
+ ['Risk of Rain 2','ror2','<svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0c0-5-7-13-7-13z" fill="#4fa8e8" stroke="#1d4f7a" stroke-width="1.2"/></svg>'],
+ ['REPO','repo','<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="#555" stroke="#222" stroke-width="1.5"/><text x="12" y="15" font-size="6.5" text-anchor="middle" fill="#fff" font-family="monospace">REPO</text></svg>'],
+ ['PokeSurvivor','pokesurvivor','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M2 12a10 10 0 0120 0z" fill="#e3350d" stroke="#222" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#222" stroke-width="1.5"/></svg>'],
+ ['PUBG','pubg','<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="7" fill="#333" stroke="#111" stroke-width="1.5"/><circle cx="9" cy="9" r="4.5" fill="#555"/><path d="M14 14l8 8" stroke="#8a5a35" stroke-width="3" stroke-linecap="round"/></svg>']];
 GAMES.forEach(([t,f,svg])=>{const el=document.createElement('div');el.className='ach gm slot mc';const ic=document.createElement('span');ic.className='gi';ic.innerHTML=svg;const im=new Image();im.alt='';im.src='logos/'+f+'.png';im.onload=()=>{ic.textContent='';ic.appendChild(im)};el.appendChild(ic);el.append(t);$('#gameGrid').appendChild(el)});
 /* blog book */
 const fmt=d=>new Date(d).toLocaleDateString('en',{year:'numeric',month:'short',day:'numeric'});
@@ -245,7 +289,7 @@ function build(){const P=pages();if(!nar.matches&&P.length%2)P.push('');const n=
   l.innerHTML=nar.matches?`<div class="pgf">${pgH(P[i],i+1)}</div>`:`<div class="pgf">${pgH(P[2*i],2*i+1)}</div><div class="pgb">${pgH(P[2*i+1],2*i+2)}</div>`;
   l.onclick=e=>{if(e.target.closest('a'))return;go(l.classList.contains('flipped')?-1:1)};bk.appendChild(l);leaves.push(l)}
  go(0)}
-function go(d){const mx=nar.matches?leaves.length-1:leaves.length;cur=Math.max(0,Math.min(mx,cur+d));
+function go(d){if(d)track('page','Blog page '+Math.max(0,Math.min(leaves.length,cur+d)));const mx=nar.matches?leaves.length-1:leaves.length;cur=Math.max(0,Math.min(mx,cur+d));
  leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.style.zIndex=i<cur?i:leaves.length-i});$('#pgno').textContent=cur+' / '+mx}
 $('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);nar.onchange=build;build();
 /* admin triggers (5 clicks on logo or Ctrl/Cmd+Alt+D) */
@@ -263,14 +307,18 @@ import{getFirestore,collection,addDoc,serverTimestamp,onSnapshot,query}from'http
 const cfg=window.myFirebaseConfig||(typeof __firebase_config!=='undefined'?JSON.parse(__firebase_config):null);
 const code=window.ADMIN_PASSCODE||(typeof __firebase_config!=='undefined'?'1234':null);
 const appId=typeof __app_id!=='undefined'?__app_id:'my-portfolio-analytics';
-let auth,db,visits,unsub;
+let auth,db,visits,events,unsub,unsub2;
 const signIn=async()=>{typeof __initial_auth_token!=='undefined'&&__initial_auth_token?await signInWithCustomToken(auth,__initial_auth_token):await signInAnonymously(auth)};
 if(cfg&&cfg.apiKey){
  const app=initializeApp(cfg);auth=getAuth(app);db=getFirestore(app);
  visits=collection(db,'artifacts',appId,'public','data','portfolio_visits');
+ events=collection(db,'artifacts',appId,'public','data','portfolio_events');
  (async()=>{try{
   await signIn();const u=auth.currentUser;
   const owner=typeof __initial_auth_token!=='undefined'&&!!__initial_auth_token;
+  if(u&&!owner){const sid=Math.random().toString(36).slice(2),seen=new Set();
+   window.track=(type,name)=>{const k=type+name;if(type!=='click'){if(seen.has(k))return;seen.add(k)}addDoc(events,{uid:u.uid,sid,type,name,timestamp:serverTimestamp()}).catch(()=>{})};
+   (window._q||[]).forEach(a=>window.track(...a));window._q=[]}
   if(!u||owner||sessionStorage.getItem('visit_logged'))return;
   let ip='Unknown IP',loc='Unknown',isp='Unknown';
   try{const d=await(await fetch('https://ipapi.co/json/')).json();if(d.ip){ip=d.ip;loc=`${d.city||'?'}, ${d.country_name||'?'}`;isp=d.org||isp}}catch(e){}
@@ -282,18 +330,23 @@ if(cfg&&cfg.apiKey){
  }catch(e){console.error('Analytics error',e)}})();
 }
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bars=(id,map)=>{const e=[...map].sort((a,b)=>b[1]-a[1]).slice(0,8),m=e[0]?e[0][1]:1;document.getElementById(id).innerHTML=e.map(([k,v])=>`<div style="margin:.4rem 0"><div style="display:flex;justify-content:space-between;gap:.5rem"><span>${esc(k)}</span><b>${v}</b></div><div style="background:#4f8f3a;height:6px;width:${Math.max(6,v/m*100)}%"></div></div>`).join('')||'<span style="opacity:.6">No data yet</span>'};
 const open=async()=>{
- const m=document.getElementById('admin');m.classList.add('show');
+ document.getElementById('admin').classList.add('show');
  if(!db){document.getElementById('stats').textContent='Firebase is not configured. Check that config.js exists and is filled in.';return}
  if(!auth.currentUser)await signIn();
- unsub&&unsub();
+ unsub&&unsub();unsub2&&unsub2();
  unsub=onSnapshot(query(visits),snap=>{
   const v=[];snap.forEach(d=>v.push(d.data()));
   v.sort((a,b)=>(b.timestamp?.toMillis()||0)-(a.timestamp?.toMillis()||0));
-  const mob=v.filter(x=>x.isMobile).length;
+  const mob=v.filter(x=>x.isMobile).length,L=new Map();v.forEach(x=>{const k=x.location||'Unknown';L.set(k,(L.get(k)||0)+1)});
   document.getElementById('stats').textContent=`${v.length} views · ${new Set(v.map(x=>x.uid)).size} unique · ${v.length-mob} desktop / ${mob} mobile`;
+  bars('dLoc',L);
   document.getElementById('log').innerHTML=v.slice(0,20).map(x=>`<tr><td>${x.timestamp?esc(x.timestamp.toDate().toLocaleString()):'now'}<br>${esc(x.location)}</td><td>${esc(x.browser)} / ${esc(x.os)}<br>${x.isMobile?'Mobile':'Desktop'}</td><td>${esc(x.ip)}<br>${esc(x.isp)}</td><td>${esc(x.referrer)}</td></tr>`).join('')||'<tr><td colspan="4">No visitors yet.</td></tr>';
  },err=>{document.getElementById('stats').textContent='Error loading data. Check your Firestore rules.';console.error(err)});
+ unsub2=onSnapshot(query(events),snap=>{const S=new Map(),C=new Map();
+  snap.forEach(d=>{const x=d.data();if(x.type==='click')C.set(x.name,(C.get(x.name)||0)+1);else{const t=S.get(x.name)||new Set();t.add(x.sid);S.set(x.name,t)}});
+  bars('dSec',new Map([...S].map(([k,v])=>[k,v.size])));bars('dClk',C)},err=>console.error(err));
 };
 const go=()=>{const i=document.getElementById('passIn');if(i.value===code){document.getElementById('pass').classList.remove('show');open()}else{document.getElementById('passErr').style.display='block';i.value=''}};
 document.getElementById('passGo').onclick=go;
