@@ -19,6 +19,12 @@ I am a passionate and analytical Data Science graduate, want to pursue a master 
 Currently employed, not related to my degree sad.
 But I sincerely hope I will have a better job that related what I learnt, what I want, and what I am passionate in.
 
+
+**UPDATE 06/12/2026** 
+
+I have decided to make a further step to explore a greater opportunity in local or overseas, either a full scholarship master degree or an interesting overseas job.
+I am open to receive the collaboration, job opportunities or master degree offer. The estimated period will be started on July 2027.
+
 ---
 
 Rest of the details please take a look to my personal website
